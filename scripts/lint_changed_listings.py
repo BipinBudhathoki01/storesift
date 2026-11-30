@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_INVALID_EXAMPLE = Path("examples/listing-before.json")
+EXPECTED_INVALID_EXAMPLE = "listing-before.json"
 
 
 def load_linter_fields() -> set[str]:
@@ -65,7 +65,7 @@ def main() -> int:
                 print(f"Skipping non-listing JSON: {relative_path}")
             continue
 
-        if relative_path == EXPECTED_INVALID_EXAMPLE:
+        if relative_path.name == EXPECTED_INVALID_EXAMPLE and relative_path.parent.name == "examples":
             print(f"Skipping intentional failing demonstration fixture: {relative_path}")
             continue
         if not fields.intersection(data):
