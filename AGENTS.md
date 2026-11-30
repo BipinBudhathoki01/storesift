@@ -1,4 +1,4 @@
-# AGENTS.md — Universal Agent Instructions for Claude ASO
+# AGENTS.md — Universal Agent Instructions for StoreSift
 
 This repository provides a cross-runtime App Store Optimization (ASO) and optional AI discovery (GEO) guidance agent toolkit.
 

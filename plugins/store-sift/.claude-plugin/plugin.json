@@ -1,0 +1,30 @@
+{
+  "name": "store-sift",
+  "displayName": "StoreSift ASO",
+  "version": "0.4.0",
+  "description": "Audit and improve Google Play and Apple App Store listings, reviews, Android vitals, keywords, competitors, and experiments with local checks and source-backed workflows.",
+  "author": {
+    "name": "Bipin Budhathoki",
+    "url": "https://github.com/BipinBudhathoki01"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aso",
+    "app-store-optimization",
+    "google-play-store",
+    "apple-app-store",
+    "android-vitals",
+    "app-reviews",
+    "keyword-research",
+    "ai-discovery",
+    "geo",
+    "listing-audits",
+    "aso-toolkit"
+  ],
+  "repository": "https://github.com/BipinBudhathoki01/storesift",
+  "homepage": "https://github.com/BipinBudhathoki01/storesift",
+  "documentationUrl": "https://github.com/BipinBudhathoki01/storesift/blob/main/plugins/store-sift/README.md",
+  "supportUrl": "https://github.com/BipinBudhathoki01/storesift/issues",
+  "privacyPolicyUrl": "https://github.com/BipinBudhathoki01/storesift/blob/main/plugins/store-sift/PRIVACY.md",
+  "icon": "./assets/storesift-icon.png"
+}

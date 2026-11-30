@@ -11,7 +11,7 @@ if (-not $DestinationRoot) {
     } else { $ConfigRoot = Join-Path $env:USERPROFILE '.claude' }
     $DestinationRoot = Join-Path $ConfigRoot 'skills'
 }
-$Name = if ($Runtime -eq 'codex') { 'claude-aso' } else { 'aso' }
+$Name = if ($Runtime -eq 'codex') { 'storesift' } else { 'aso' }
 $Target = Join-Path $DestinationRoot $Name
 if (Test-Path -LiteralPath $Target) { throw "Destination already exists: $Target. Back it up or remove it before reinstalling." }
 New-Item -ItemType Directory -Path $Target -Force | Out-Null

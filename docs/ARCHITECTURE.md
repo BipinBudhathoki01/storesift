@@ -1,6 +1,6 @@
-# Claude ASO Architecture
+# StoreSift Architecture
 
-Claude ASO splits App Store & Play Store optimization into three deterministic-first layers:
+StoreSift splits App Store & Play Store optimization into three deterministic-first layers:
 
 1. **Deterministic Verification (`scripts/` + `data/`)**: Exact character counting, space-waste detection in iOS keyword fields, duplicate token checking, and Android Vitals bad-behavior gate verification.
 2. **Modular Sub-Skills (`skills/aso-*/SKILL.md`)**: Focused playbooks loaded on demand so context stays lean.

@@ -1,4 +1,4 @@
-name: Claude ASO CI
+name: StoreSift CI
 
 on:
   push:
@@ -19,11 +19,15 @@ jobs:
           python-version: "3.11"
       - name: Validate plugin manifests & limits JSON
         run: |
-          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool plugins/store-sift/.claude-plugin/plugin.json > /dev/null
           python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
           python3 -m json.tool data/store-limits.json > /dev/null
       - name: Validate Codex agent profiles
         run: python3 -c 'import pathlib, tomllib; [tomllib.loads(path.read_text(encoding="utf-8")) for path in pathlib.Path("codex-agents").glob("*.toml")]'
+      - name: Verify Claude directory bundle is current
+        run: |
+          python3 scripts/package_claude_plugin.py
+          git diff --exit-code -- plugins/store-sift
       - name: Check Python & Bash script syntax
         run: |
           python3 -m py_compile scripts/aso_lint.py scripts/fetch_appstore.py

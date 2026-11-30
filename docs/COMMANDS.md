@@ -1,6 +1,6 @@
 # Command reference
 
-The command map in `data/commands.json` routes natural-language intents to skill files and optional Claude/Codex specialist definitions. These are not terminal executables. Plugin invocation: `/app-store-aso:aso <intent>`. Manual Claude: `/aso <intent>`. Codex: invoke `$claude-aso`, then describe the intent. The Codex installer places native role profiles under `$CODEX_HOME/agents`.
+The command map in `data/commands.json` routes natural-language intents to skill files and optional Claude/Codex specialist definitions. These are not terminal executables. Plugin invocation: `/store-sift:aso <intent>`. Manual Claude: `/aso <intent>`. Codex: invoke `$storesift`, then describe the intent. The Codex installer places native role profiles under `$CODEX_HOME/agents`.
 
 | Intent | Input | Action |
 | --- | --- | --- |

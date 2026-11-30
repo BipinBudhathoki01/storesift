@@ -1,21 +1,23 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-aso-marketplace",
+  "name": "store-sift-marketplace",
   "owner": {
-    "name": "Claude ASO"
+    "name": "Bipin Budhathoki",
+    "url": "https://github.com/BipinBudhathoki01"
   },
   "metadata": {
-    "description": "App Store Optimization skill pack: 17 specialist skills, one hub, and 14 specialist agents for Google Play and Apple App Store listings, competitors, ranking research, reviews, experiments, and reports."
+    "description": "App Store Optimization skill pack: 17 specialist skills, one hub, and 15 specialist agents for Google Play and Apple App Store listings, competitors, ranking research, reviews, experiments, and reports."
   },
   "plugins": [
     {
-      "name": "app-store-aso",
-      "source": "./",
-      "description": "Manage Play Store and App Store listings, audit character budgets, analyze & reply to reviews, optimize keyword rankings, and boost AI assistant citations.",
+      "name": "store-sift",
+      "displayName": "StoreSift ASO",
+      "source": "./plugins/store-sift",
+      "description": "Audit and improve Google Play and Apple App Store listings, reviews, Android vitals, keywords, competitors, and experiments.",
       "category": "marketing",
       "keywords": [
         "aso",
-        "aso",
+        "app-store-optimization",
         "play-store",
         "app-store",
         "reviews",

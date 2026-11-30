@@ -66,7 +66,7 @@ class PackTests(unittest.TestCase):
         self.assertEqual(timeline[-1]['date'], '2026-12-08')
 
     def test_manifests_and_skill_metadata(self):
-        plugin = json.loads((ROOT / '.claude-plugin/plugin.json').read_text())
+        plugin = json.loads((ROOT / 'plugins/store-sift/.claude-plugin/plugin.json').read_text())
         market = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())
         self.assertEqual(plugin['name'], market['plugins'][0]['name'])
         self.assertTrue((ROOT / market['plugins'][0]['source']).is_dir())
@@ -97,7 +97,7 @@ class PackTests(unittest.TestCase):
                     command = [bash, str(ROOT / 'install.sh'), runtime, directory]
                 first = subprocess.run(command, capture_output=True, text=True, env=environment)
                 self.assertEqual(first.returncode, 0, first.stderr)
-                target = Path(directory) / ('aso' if runtime == 'claude' else 'claude-aso')
+                target = Path(directory) / ('aso' if runtime == 'claude' else 'storesift')
                 self.assertTrue((target / 'SKILL.md').is_file())
                 self.assertTrue((target / 'scripts/aso_lint.py').is_file())
                 self.assertTrue((target / 'scripts/play_listing_performance.py').is_file())

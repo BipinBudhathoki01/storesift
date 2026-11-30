@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Rebrand the repository and cross-runtime toolkit as StoreSift, including the Codex skill name and GitHub URLs.
+- Prepare the StoreSift Claude directory bundle, submission guide, privacy disclosures, and matching logo assets.
+- Set the plugin identifier to `store-sift` and keep its marketplace manifest and packaged folder in sync.
+- Lint changed listing JSON files automatically on pull requests.
 - Add Claude Code plugin and Codex native specialist orchestration with a shared audit-result contract and sequential fallback.
 - Add an offline-evidence ASO audit route and install Codex agent profiles without overwriting existing user profiles.
 
@@ -26,3 +30,9 @@
 - Initial community release with 10 agents, 12 specialist skills, and one hub.
 - Claude Code and Codex installers; five standard-library Python helpers.
 - MIT license, CI, contributor and security guidance.
+# Unreleased
+
+- Rebrand the Claude directory plugin and GitHub repository as StoreSift before its first directory submission.
+- Add a StoreSift logo and bundle icon, and update marketplace paths and installation examples.
+
+\n

@@ -1,5 +1,5 @@
 ---
-name: claude-aso
+name: storesift
 description: >
   Universal App Store Optimization (ASO) orchestrator for Google Play Store,
   Apple App Store, review triage & reply drafting, Android Vitals ranking gates, keyword
@@ -13,7 +13,7 @@ allowed-tools:
   - Task
 ---
 
-# Claude ASO Root Orchestrator
+# StoreSift Root Orchestrator
 
 Use the model already configured in the host runtime. No additional AI API key or provider is required. Resolve all paths relative to this skill pack's directory, not the user's app directory.
 
