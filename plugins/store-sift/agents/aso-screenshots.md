@@ -1,7 +1,7 @@
 ---
 name: aso-screenshots
 description: Evaluates first 3 screenshots visible in store search results, caption legibility, and Store Listing Experiments.
-tools: Read
+tools: Read, Grep, Glob, LS
 ---
 
 # Screenshot & Visual Conversion Sub-Agent

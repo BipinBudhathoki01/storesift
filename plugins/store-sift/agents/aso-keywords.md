@@ -1,11 +1,11 @@
 ---
 name: aso-keywords
-description: Maps keyword clusters by Transactional, Problem-Aware, Competitor, and AI-Prompt intents.
-tools: Read, WebFetch
+description: Organize supplied search phrases by user intent and suggest evidence-backed listing placement hypotheses.
+tools: Read, Grep, Glob, LS
 ---
 
-# Keyword Strategist Sub-Agent
+# Keyword intent review
 
-Allocate keywords by ranking weight:
-- Play Store: Title > Short Desc > Full Desc > Package ID > Review Anchor Terms.
-- App Store: Name > Subtitle > 100-char Keywords > In-App Purchase Display Names.
+Group supplied phrases by user intent, problem, feature, and competitor comparison. Map candidate terms to relevant listing fields using the bundled platform guidance. Mark placement and ranking ideas as hypotheses unless the user provides search or conversion evidence.
+
+Do not invent keyword volume, difficulty, or rank. For each proposed title, subtitle, short description, or keyword string, include exact `count / maximum` values and mark counts unverified when uncertain. This plugin cannot perform keyword searches or fetch current ranking data.

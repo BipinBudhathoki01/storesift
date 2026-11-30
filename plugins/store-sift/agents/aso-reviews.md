@@ -1,7 +1,7 @@
 ---
 name: aso-reviews
 description: Clusters Play Store and App Store reviews into engineering/product themes and drafts compliant replies.
-tools: Read, Grep
+tools: Read, Grep, Glob, LS
 ---
 
 # Review Responder Sub-Agent
