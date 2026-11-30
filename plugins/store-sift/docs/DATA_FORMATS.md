@@ -1,29 +1,19 @@
-# Input and output formats
+# Supplied evidence formats
 
-## Listing JSON
+StoreSift reviews information that you provide in the conversation or select for the task. The examples in `examples/` are fictional and are included to show the supported fields.
 
-Use a JSON object like `examples/listing.json`. Supported text keys are `playTitle`, `playShortDescription`, `playFullDescription`, `playWhatsNew`, `iosName`, `iosSubtitle`, `iosKeywords`, `iosPromotionalText`, `iosDescription`, and `iosWhatsNew`. Limits come from `data/store-limits.json`.
+## Listing information
 
-Partial listings are accepted. Reports explicitly list missing text fields. Missing metrics are unknown, not assumed healthy. Supply `playCrashRatePct` and `playAnrRatePct` as numeric percentages, for example `0.4` for 0.4%, not `0.004`. Counts use Unicode code points; the store console is the final validator.
+Listing examples use JSON objects. Supported fields include Google Play title, short description, full description, and release notes, plus Apple name, subtitle, keywords, promotional text, description, and release notes. Use `data/store-limits.json` for the bundled character limits. Missing fields or metrics are unknown; do not treat them as passing checks.
 
-`aso_lint.py` exits 0 for no critical findings, 1 for critical findings, and 2 for invalid input. Report, comparison, and review-summary helpers exit 0 when a report was generated, even if it includes findings, and 2 for invalid input. Inspect their structured results; report generation is not a release gate.
+Character counts in proposed listing copy should use the platform's limit and be shown as `count / maximum`. The store console remains the final validator, and current requirements may differ from the bundled reference.
 
-`listing_diff.py` reports added, modified, and removed fields, the exact before/after values, character counts where applicable, introduced/resolved lint findings, and all remaining findings. Use `--format markdown` for a shareable report or `--format json` for structured output. Invalid JSON roots are rejected with exit code 2. Resolved findings can result from removing a field; inspect removals before concluding the new listing is better. Comparisons include source text: redact private data before sharing.
+## Review exports
 
-## Review CSV
+Review examples use comma-separated values with a header row. The required fields are `rating` and `body`; optional context may include app version and store. Review text is treated as user-provided material, and a supplied sample may not represent all users.
 
-Normalize exports to UTF-8 CSV with a header. UTF-8 BOM and quoted multiline fields are accepted. Required columns: `rating` (integer 1–5) and `body`. Optional columns: `version`, `store`. Other columns are ignored. No store-native CSV schema is assumed.
+## Performance evidence
 
-```csv
-rating,body,version,store
-5,"A clear timer for study sessions.",1.2.0,playstore
-2,"Timer stopped when the screen locked.",1.2.0,playstore
-```
+Use the example performance export to see sample date, visitor, and conversion-rate fields. Preserve the source, date range, locale, and any audience dimensions when discussing results. Do not treat provider-reported or supplied search positions as independently verified organic rankings.
 
-The helper reports sample count, mean rating, 1–2 star count, and counts by rating/version/store. Empty exports return zero counts and a null average. Invalid ratings or malformed rows stop with an error. Review bodies are not included in the aggregate output. The sample is not necessarily representative of the app's full user base.
-
-No topic detection or sentiment inference is performed by the CSV helper. Ask your existing AI runtime to interpret the supplied text separately when needed.
-
-## Google Play listing-performance CSV
-
-`play_listing_performance.py` accepts Play Console exports with `Date`, `Store listing visitors`, and either `Click-through rate` or legacy `Store listing conversion rate`. It preserves other columns as dimensions, normalizes decimal fractions to percent, and avoids cross-segment totals when multiple rows share a date. Example and setup: [Google Play data](GOOGLE_PLAY_DATA.md).
+This plugin provides guidance for reviewing supplied evidence. It does not run a local validator, connect to a store account, look up live app metadata, or save generated reports.

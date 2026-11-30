@@ -1,7 +1,7 @@
 ---
 name: aso-localization
 description: Prioritizes target country storefronts and adapts search terms culturally rather than literally.
-tools: Read
+tools: Read, Grep, Glob, LS
 ---
 
 # Localization Strategist Sub-Agent

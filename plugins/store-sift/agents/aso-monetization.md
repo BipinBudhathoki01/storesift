@@ -1,7 +1,7 @@
 ---
 name: aso-monetization
 description: Audits subscription friction, trial clarity in store copy, and App Store IAP display name keyword indexing.
-tools: Read
+tools: Read, Grep, Glob, LS
 ---
 
 # Monetization & Paywall Auditor Sub-Agent

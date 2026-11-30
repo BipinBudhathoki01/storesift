@@ -1,6 +1,6 @@
 # StoreSift plugin directory submission notes
 
-The plugin folder is `plugins/store-sift`, which contains `.claude-plugin/plugin.json`. It packages the Claude skills, agents, safe local helpers, and public Apple lookup helper. The credentialed Google Play vitals CLI remains outside this directory bundle. The developer portal must run its own validation and security scan before submission and publication.
+The plugin folder is `plugins/store-sift`, which contains `.claude-plugin/plugin.json`. It packages Claude skills, specialist agent checklists, reference data, examples, and images as a text-first instruction bundle. It contains no executable scripts or direct network connections. The separate command-line tools remain outside the directory bundle. The developer portal must run its own validation and security scan before submission and publication.
 
 ## Submit through the developer portal
 
@@ -22,7 +22,7 @@ The plugin's square PNG icon is already declared in `plugin.json`. For the GitHu
 Use the portal's current wording and answer for the actual release:
 
 - **Personal data:** The plugin has no user database, but users can provide review exports or other files containing personal information. Disclose that the configured Claude provider may process those inputs. The plugin itself does not retain them.
-- **Other services:** There is no bundled MCP connector. When explicitly requested, the Apple helpers send supplied app IDs, queries, and storefronts to Apple's public iTunes API. The directory bundle does not include the separate credentialed Google Play vitals CLI. These behaviors are documented in `plugins/store-sift/README.md` and `plugins/store-sift/PRIVACY.md`.
+- **Other services:** The directory bundle has no connector and makes no direct requests to external services. Claude processes prompts and supplied files through the model provider configured in the user's Claude account. Separate command-line tools in the full repository have different, documented network behavior and are not part of this submission.
 - **Retention:** The plugin does not retain inputs, credentials, or API results. Local outputs are created only where the user directs. Third-party retention is governed by those services' policies and the user's Claude plan or organization settings.
 - **Under 18:** This is a developer productivity tool and is not designed for people under 18.
 

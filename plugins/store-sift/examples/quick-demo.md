@@ -1,36 +1,19 @@
-# Reproduce the local demo
+# Fictional listing review example
 
-All input is fictional. The animation in the README is a styled rendering of actual helper output, not a store screenshot or a claim of ranking improvement.
+All names and listing text in this example are fictional. The over-limit example is intentionally incorrect; it demonstrates the kind of issue a reviewer should flag, not a claim about a real app.
 
-## Before
+## Example prompt
 
-```sh
-python scripts/aso_lint.py examples/listing-before.json
-```
+“Review `listing-before.json` against the bundled platform limits. Identify any over-limit field and repeated Apple keywords. Show the exact count and maximum for each affected field. Do not invent rankings or traffic.”
 
-Expected exit: 1. Findings:
+## Expected observations
 
-- CRITICAL: `playTitle length 49/30`
-- WARNING: `Redundant keyword words: focus, study, timer`
+- The sample Play title is 49 / 30 characters, so it exceeds the supplied title limit.
+- The sample Apple keywords repeat `focus`, and repeat words already present in the app name or subtitle.
+- These are metadata observations only; they do not measure ranking, traffic, store approval, or conversion.
 
-The Play title is `Focus Garden: Study Timer and Daily Habit Tracker` (49 / 30 characters). The Apple keyword string is `focus,timer,focus,study` (23 / 100 characters), which wastes space repeating words in the name/subtitle and itself.
+## Follow-up prompt
 
-## After
+“Compare `listing.json` with `listing-before.json`. Explain which metadata issues the supplied corrected example addresses, and list any evidence still needed before publishing.”
 
-```sh
-python scripts/aso_lint.py examples/listing.json
-```
-
-Expected exit: 0. Output: `issue_count: 0`, `issues: []`.
-
-The corrected Play title is `Focus Garden: Study Timer` (25 / 30 characters). The Apple keyword string is `pomodoro,concentration,revision,routine` (39 / 100 characters).
-
-## Inspect the changes and report
-
-```sh
-python scripts/listing_diff.py examples/listing-before.json examples/listing.json
-python scripts/listing_diff.py examples/listing-before.json examples/listing.json --format markdown
-python scripts/audit_report.py examples/listing.json --format markdown
-```
-
-All other fields and supplied sample vitals are unchanged. The result demonstrates metadata validation, not complete submission readiness. Use your AI runtime to review positioning, screenshots, policy evidence, and experiment ideas separately.
+The marketplace bundle gives instruction-based reviews. For deterministic local linting and generated reports, use the separate StoreSift command-line tools in the repository; this plugin does not execute them.

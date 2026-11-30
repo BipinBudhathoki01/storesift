@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,18 +18,52 @@ PLUGIN_DOCS = (
     "COMPETITOR_RESEARCH.md",
 )
 PLUGIN_ASSETS = ("listing-demo.gif", "storesift-icon.png")
-OMIT_SCRIPTS = {"play_vitals.py", "package_claude_plugin.py", "lint_changed_listings.py"}
+PLUGIN_OVERLAYS = (
+    "skills/aso/SKILL.md",
+    "skills/aso-offline/SKILL.md",
+    "skills/aso-reviews/SKILL.md",
+    "skills/aso-flow/SKILL.md",
+    "agents/aso-appstore.md",
+    "agents/aso-competitor-lookup.md",
+    "agents/aso-competitor.md",
+    "agents/aso-experiments.md",
+    "agents/aso-geo.md",
+    "agents/aso-keywords.md",
+    "agents/aso-offline-audit.md",
+    "agents/aso-playstore.md",
+    "agents/aso-policy.md",
+    "agents/aso-reporting.md",
+    "docs/DATA_FORMATS.md",
+    "docs/COMPETITOR_RESEARCH.md",
+    "examples/quick-demo.md",
+    "templates/master-action-plan.md",
+)
+ALLOWED_TEXT_SUFFIXES = {".csv", ".json", ".md", ".txt", ".yaml", ".yml"}
+ALLOWED_IMAGE_SUFFIXES = {".gif", ".jpeg", ".jpg", ".png", ".webp"}
 
 
 def copy_tree(source: Path, destination: Path) -> None:
     for item in source.rglob("*"):
         if item.is_symlink():
             raise ValueError(f"Refusing to package symlink: {item}")
-        if not item.is_file() or "__pycache__" in item.parts or item.suffix == ".pyc":
+        if not item.is_file() or "__pycache__" in item.parts:
+            continue
+        if item.suffix.lower() not in ALLOWED_TEXT_SUFFIXES | ALLOWED_IMAGE_SUFFIXES:
             continue
         target = destination / item.relative_to(source)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(item, target)
+        copy_file(item, target)
+
+
+def copy_file(source: Path, destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if source.suffix.lower() in ALLOWED_TEXT_SUFFIXES or source.name == "LICENSE":
+        destination.write_text(
+            source.read_text(encoding="utf-8"),
+            encoding="utf-8",
+            newline="\n",
+        )
+    else:
+        shutil.copy2(source, destination)
 
 
 def copy_text_with_replacements(relative: str, replacements: tuple[tuple[str, str], ...]) -> None:
@@ -43,28 +78,89 @@ def copy_text_with_replacements(relative: str, replacements: tuple[tuple[str, st
     target.write_text(text, encoding="utf-8", newline="\n")
 
 
+def apply_plugin_overlays() -> None:
+    overlay_root = ROOT / "marketplace-content"
+    for relative in PLUGIN_OVERLAYS:
+        source = overlay_root / relative
+        if not source.is_file():
+            raise FileNotFoundError(f"Missing marketplace-safe source: {source}")
+        target = PLUGIN / relative
+        copy_file(source, target)
+
+
+def restrict_component_tools() -> None:
+    read_only_tools = ["allowed-tools:", "  - Read", "  - Grep", "  - Glob", "  - LS"]
+    for path in PLUGIN.rglob("*.md"):
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("---\n"):
+            continue
+        end = text.find("\n---", 4)
+        if end < 0:
+            continue
+        lines = text[4:end].splitlines()
+        sanitized: list[str] = []
+        index = 0
+        changed = False
+        while index < len(lines):
+            line = lines[index]
+            if line.startswith("allowed-tools:"):
+                sanitized.extend(read_only_tools)
+                index += 1
+                while index < len(lines) and (lines[index].startswith((" ", "\t")) or not lines[index]):
+                    index += 1
+                changed = True
+                continue
+            if line.startswith("tools:"):
+                sanitized.append("tools: Read, Grep, Glob, LS")
+                changed = True
+            else:
+                sanitized.append(line)
+            index += 1
+        if changed:
+            path.write_text("---\n" + "\n".join(sanitized) + text[end:], encoding="utf-8", newline="\n")
+
+
+def validate_bundle_files() -> None:
+    for path in PLUGIN.rglob("*"):
+        if not path.is_file():
+            continue
+        suffix = path.suffix.lower()
+        if suffix not in ALLOWED_TEXT_SUFFIXES | ALLOWED_IMAGE_SUFFIXES and path.name != "LICENSE":
+            raise ValueError(f"Unsupported plugin file type: {path.relative_to(PLUGIN)}")
+        payload = path.read_bytes()
+        if suffix in ALLOWED_TEXT_SUFFIXES or path.name == "LICENSE":
+            if b"\r" in payload:
+                raise ValueError(f"Non-LF line ending in text file: {path.relative_to(PLUGIN)}")
+            if b"\0" in payload:
+                raise ValueError(f"NUL byte in text file: {path.relative_to(PLUGIN)}")
+            text = payload.decode("utf-8")
+            if text.startswith("#!"):
+                raise ValueError(f"Executable shebang in plugin file: {path.relative_to(PLUGIN)}")
+            if path.suffix.lower() == ".md" and ("Bash" in text or "WebFetch" in text or "WebSearch" in text):
+                frontmatter = text.split("---", 2)[1] if text.startswith("---\n") else ""
+                if re.search(r"(?m)^(?:allowed-tools|allowedTools|tools):.*\b(?:Bash|WebFetch|WebSearch|Task)\b", frontmatter):
+                    raise ValueError(f"Restricted tool in component metadata: {path.relative_to(PLUGIN)}")
+
+
 def main() -> int:
+    shutil.rmtree(PLUGIN / "scripts", ignore_errors=True)
     for folder in SHARED_DIRS:
         copy_tree(ROOT / folder, PLUGIN / folder)
-
-    (PLUGIN / "scripts").mkdir(parents=True, exist_ok=True)
-    for source in (ROOT / "scripts").glob("*.py"):
-        if source.name in OMIT_SCRIPTS:
-            continue
-        shutil.copy2(source, PLUGIN / "scripts" / source.name)
 
     docs = PLUGIN / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     for name in PLUGIN_DOCS:
-        shutil.copy2(ROOT / "docs" / name, docs / name)
+        copy_file(ROOT / "docs" / name, docs / name)
     asset_dir = PLUGIN / "assets"
     asset_dir.mkdir(parents=True, exist_ok=True)
     obsolete_icon = asset_dir / "bipin-aso-icon.png"
     if obsolete_icon.is_file():
         obsolete_icon.unlink()
     for name in PLUGIN_ASSETS:
-        shutil.copy2(ROOT / "assets" / name, asset_dir / name)
-    shutil.copy2(ROOT / "LICENSE", PLUGIN / "LICENSE")
+        copy_file(ROOT / "assets" / name, asset_dir / name)
+    copy_file(ROOT / "LICENSE", PLUGIN / "LICENSE")
+    apply_plugin_overlays()
+    restrict_component_tools()
 
     plugin_manifest_path = PLUGIN / ".claude-plugin" / "plugin.json"
     plugin_manifest = json.loads(plugin_manifest_path.read_text(encoding="utf-8"))
@@ -92,17 +188,11 @@ def main() -> int:
             "Use only supplied Google Play vitals metrics or Play Console exports. This plugin bundle does not request Google credentials or connect to the Play Developer Reporting API. Keep listing visitors and click-through rate separate from Android vitals.",
         ),),
     )
-    copy_text_with_replacements(
-        "skills/aso-offline/SKILL.md",
-        ((
-            "- Never invoke `scripts/play_vitals.py` in this mode. It calls Google's API. Supplied vitals values in a listing file can be checked locally.",
-            "- Use supplied vitals values in a listing file; do not access a store account or call a remote service.",
-        ),),
-    )
-
     for filename in ("README.md", "PRIVACY.md"):
         if not (PLUGIN / filename).is_file():
             raise FileNotFoundError(f"Create {PLUGIN / filename} before packaging")
+
+    validate_bundle_files()
 
     files = sum(1 for path in PLUGIN.rglob("*") if path.is_file())
     print(f"Packaged {files} files in {PLUGIN.relative_to(ROOT)}")
