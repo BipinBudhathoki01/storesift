@@ -35,10 +35,12 @@ PLUGIN_OVERLAYS = (
     "agents/aso-reporting.md",
     "docs/DATA_FORMATS.md",
     "docs/COMPETITOR_RESEARCH.md",
+    "examples/play-listing-performance.md",
+    "examples/reviews.md",
     "examples/quick-demo.md",
     "templates/master-action-plan.md",
 )
-ALLOWED_TEXT_SUFFIXES = {".csv", ".json", ".md", ".txt", ".yaml", ".yml"}
+ALLOWED_TEXT_SUFFIXES = {".json", ".md", ".txt", ".yaml", ".yml"}
 ALLOWED_IMAGE_SUFFIXES = {".gif", ".jpeg", ".jpg", ".png", ".webp"}
 
 
@@ -146,6 +148,8 @@ def main() -> int:
     shutil.rmtree(PLUGIN / "scripts", ignore_errors=True)
     for folder in SHARED_DIRS:
         copy_tree(ROOT / folder, PLUGIN / folder)
+    for csv_file in PLUGIN.rglob("*.csv"):
+        csv_file.unlink()
 
     docs = PLUGIN / "docs"
     docs.mkdir(parents=True, exist_ok=True)

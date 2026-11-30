@@ -8,12 +8,12 @@ Listing examples use JSON objects. Supported fields include Google Play title, s
 
 Character counts in proposed listing copy should use the platform's limit and be shown as `count / maximum`. The store console remains the final validator, and current requirements may differ from the bundled reference.
 
-## Review exports
+## Review evidence
 
-Review examples use comma-separated values with a header row. The required fields are `rating` and `body`; optional context may include app version and store. Review text is treated as user-provided material, and a supplied sample may not represent all users.
+The bundled review example is a Markdown table with `rating` and `body`; optional context includes app version and store. Review text is treated as user-provided material, and a supplied sample may not represent all users. Keep the original context when sharing review excerpts or exports for analysis.
 
 ## Performance evidence
 
-Use the example performance export to see sample date, visitor, and conversion-rate fields. Preserve the source, date range, locale, and any audience dimensions when discussing results. Do not treat provider-reported or supplied search positions as independently verified organic rankings.
+Use the performance example to see sample date, visitor, conversion-rate, package, and country fields. Preserve the source, date range, locale, and any audience dimensions when discussing results. Do not treat provider-reported or supplied search positions as independently verified organic rankings.
 
 This plugin provides guidance for reviewing supplied evidence. It does not run a local validator, connect to a store account, look up live app metadata, or save generated reports.
