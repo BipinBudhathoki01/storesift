@@ -16,7 +16,7 @@ Use this route when the user asks for an offline, local-only, or privacy-focused
 
 ## Workflow
 
-1. Locate the installed Claude ASO pack by finding its `data/store-limits.json`; do not assume the user's app directory is the pack root. Identify the local evidence and requested store. Read the bundled limits, `docs/SOURCES.md`, and only the relevant specialist checklists.
+1. Locate the installed StoreSift pack by finding its `data/store-limits.json`; do not assume the user's app directory is the pack root. Identify the local evidence and requested store. Read the bundled limits, `docs/SOURCES.md`, and only the relevant specialist checklists.
 2. Run `scripts/aso_lint.py <listing.json>` and `scripts/audit_report.py <listing.json> --format markdown` when a listing JSON is supplied. Use `scripts/review_summary.py` for a supplied reviews CSV and `scripts/play_listing_performance.py` for a supplied Play Console performance export. Use `scripts/listing_diff.py` only when before and after listings are supplied.
 3. Select relevant ASO roles from the evidence: Play Store, App Store, keyword strategy, reviews, supplied vitals, screenshots, policy, localization, competitors, experiments, and reporting. In offline mode, apply these checklists sequentially so no delegated agent can introduce a live lookup.
 4. Make recommendations only from the supplied files and bundled references. Separate measured findings, model hypotheses, and proposed actions. Include field counts and limits with copy suggestions.

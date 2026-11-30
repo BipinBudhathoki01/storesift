@@ -1,4 +1,4 @@
-# CLAUDE.md — Claude ASO Workspace Memory
+# CLAUDE.md — StoreSift Workspace Memory
 
 ## Hard Store Constraints (Enforce on Every Edit)
 

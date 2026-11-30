@@ -1,0 +1,28 @@
+name: Lint changed listing JSON
+
+on:
+  pull_request:
+    paths:
+      - "**/*.json"
+      - "scripts/aso_lint.py"
+      - "scripts/lint_changed_listings.py"
+      - "data/store-limits.json"
+
+permissions:
+  contents: read
+
+jobs:
+  lint-listings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Lint changed listing JSON files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/lint_changed_listings.py "$BASE_SHA" "$HEAD_SHA"

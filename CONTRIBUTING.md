@@ -2,7 +2,7 @@
 
 Open an issue or send a focused pull request. Include the runtime, operating system, exact command, and redacted input for bugs.
 
-New here? Read the [first contribution discussion](https://github.com/BipinBudhathoki01/claude-aso/discussions/2), browse [good first issues](https://github.com/BipinBudhathoki01/claude-aso/labels/good%20first%20issue), or pick a [help wanted task](https://github.com/BipinBudhathoki01/claude-aso/labels/help%20wanted). Use [Q&A](https://github.com/BipinBudhathoki01/claude-aso/discussions/categories/q-a) for usage questions and [Ideas](https://github.com/BipinBudhathoki01/claude-aso/discussions/categories/ideas) for proposals.
+New here? Read the [first contribution discussion](https://github.com/BipinBudhathoki01/storesift/discussions/2), browse [good first issues](https://github.com/BipinBudhathoki01/storesift/labels/good%20first%20issue), or pick a [help wanted task](https://github.com/BipinBudhathoki01/storesift/labels/help%20wanted). Use [Q&A](https://github.com/BipinBudhathoki01/storesift/discussions/categories/q-a) for usage questions and [Ideas](https://github.com/BipinBudhathoki01/storesift/discussions/categories/ideas) for proposals.
 
 ## Your first pull request
 

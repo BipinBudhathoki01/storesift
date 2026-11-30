@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 176" role="img" aria-labelledby="title description">
+  <title id="title">StoreSift</title>
+  <desc id="description">StoreSift app listing optimization logo</desc>
+  <rect x="8" y="10" width="148" height="148" rx="34" fill="#10243A"/>
+  <rect x="34" y="36" width="96" height="96" rx="18" fill="#FFFFFF"/>
+  <path d="M53 61h57M53 84h57M53 107h38" fill="none" stroke="#CAD8E2" stroke-linecap="round" stroke-width="8"/>
+  <path d="M53 84h29" fill="none" stroke="#20B99A" stroke-linecap="round" stroke-width="8"/>
+  <circle cx="101" cy="98" r="18" fill="#FFFFFF" stroke="#20B99A" stroke-width="7"/>
+  <path d="m114 112 13 13" fill="none" stroke="#20B99A" stroke-linecap="round" stroke-width="8"/>
+  <text x="188" y="91" fill="#10243A" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">StoreSift</text>
+  <text x="192" y="132" fill="#52687B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="3">APP STORE OPTIMIZATION</text>
+</svg>

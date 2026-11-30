@@ -1,16 +1,20 @@
-# Claude ASO
+# StoreSift
 
 Open-source app store optimization inside the AI agent you already use.
 
-[![Checks](https://github.com/BipinBudhathoki01/claude-aso/actions/workflows/ci.yml/badge.svg)](https://github.com/BipinBudhathoki01/claude-aso/actions/workflows/ci.yml)
+[![Checks](https://github.com/BipinBudhathoki01/storesift/actions/workflows/ci.yml/badge.svg)](https://github.com/BipinBudhathoki01/storesift/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/BipinBudhathoki01/claude-aso)](https://github.com/BipinBudhathoki01/claude-aso/releases)
+[![Release](https://img.shields.io/github/v/release/BipinBudhathoki01/storesift)](https://github.com/BipinBudhathoki01/storesift/releases)
 
 [Quick start](#quick-start) · [Agents](#meet-the-agents) · [Commands](#commands) · [Examples](#see-the-output) · [FAQ](#faq) · [Contribute](#contribute)
 
 Audit Google Play and Apple App Store listings, find wasted keyword space, review stability metrics, organize user feedback, and prepare a measurable improvement plan.
 
-**14 specialist agents / 17 specialist skills + 1 hub / 19 command intents / 11 Python helpers**
+Independent project by Bipin Budhathoki; not affiliated with Anthropic, Google, or Apple.
+
+![StoreSift logo](assets/storesift-logo.svg)
+
+**15 specialist agents / 17 specialist skills + 1 hub / 19 command intents / 11 Python helpers**
 
 Claude Code uses your configured Claude model. Codex uses your configured model. Other compatible agents can read the same skill files. No mandatory model API key, Gemini dependency, web app, or hosted service. Your host runtime's normal billing, permissions, and data handling apply.
 
@@ -23,8 +27,8 @@ The included fictional example has a Play title at **49 / 30 characters** and re
 Try it without an AI account (Python 3.10+):
 
 ```sh
-git clone https://github.com/BipinBudhathoki01/claude-aso.git
-cd claude-aso
+git clone https://github.com/BipinBudhathoki01/storesift.git
+cd storesift
 python scripts/aso_lint.py examples/listing-before.json
 python scripts/aso_lint.py examples/listing.json
 python scripts/audit_report.py examples/listing.json --format markdown
@@ -51,27 +55,35 @@ This is an early community release. The helpers are tested; model judgment and r
 Run inside Claude Code:
 
 ```text
-/plugin marketplace add BipinBudhathoki01/claude-aso
-/plugin install app-store-aso@claude-aso-marketplace
+/plugin marketplace add BipinBudhathoki01/storesift
+/plugin install store-sift@store-sift-marketplace
 ```
 
 Then ask the plugin hub:
 
 ```text
-/app-store-aso:aso audit /absolute/path/to/listing.json
+/store-sift:aso audit /absolute/path/to/listing.json
 ```
 
-The plugin ID is `app-store-aso`; the repository is `claude-aso`. This avoids Claude's reserved third-party plugin-name prefix.
+The plugin ID is `store-sift`; its marketplace is `store-sift-marketplace`. The plugin ID is an independent third-party name and does not imply Anthropic affiliation.
 
-The plugin provides native Claude Code specialist subagents. Use `/app-store-aso:aso offline-audit` for a local-evidence-only audit.
+The plugin's skills work in Claude chat, Cowork, and Claude Code. Specialist agents are available in Cowork and Claude Code; chat uses the hub's sequential checklist fallback. Use `/store-sift:aso offline-audit` for a local-evidence-only audit.
+
+Try these with the included fictional examples (use plain-language prompts in chat):
+
+- Audit `examples/listing.json` and report listing limits, keyword issues, and evidence gaps.
+- Review `examples/reviews.csv`, summarize themes, and draft concise replies without inventing causes.
+- Run a local-only audit of `examples/listing.json`; do not browse or call store APIs.
+
+The plugin needs no account or remote connector. See the [directory submission notes](docs/CLAUDE_DIRECTORY_SUBMISSION.md) and [privacy policy](docs/PRIVACY.md).
 
 ### Codex
 
 Clone the pack:
 
 ```sh
-git clone https://github.com/BipinBudhathoki01/claude-aso.git
-cd claude-aso
+git clone https://github.com/BipinBudhathoki01/storesift.git
+cd storesift
 ```
 
 Install on macOS/Linux:
@@ -86,7 +98,7 @@ Or Windows PowerShell:
 ./install.ps1 -Runtime codex
 ```
 
-The installer also places non-overwriting native specialist profiles in `$CODEX_HOME/agents` (or `~/.codex/agents`). Restart Codex, invoke `$claude-aso`, and ask it to audit your listing file. The full pack installs to `~/.codex/skills/claude-aso`, respecting `CODEX_HOME` when set. Profiles inherit the model and permissions configured in Codex; when subagent support is unavailable, the hub uses sequential checklists.
+The installer also places non-overwriting native specialist profiles in `$CODEX_HOME/agents` (or `~/.codex/agents`). Restart Codex, invoke `$storesift`, and ask it to audit your listing file. The full pack installs to `~/.codex/skills/storesift`, respecting `CODEX_HOME` when set. Profiles inherit the model and permissions configured in Codex; when subagent support is unavailable, the hub uses sequential checklists.
 
 ### Claude Code manual installation
 
@@ -100,7 +112,7 @@ Both installers refuse to overwrite an existing destination. Back up custom chan
 
 ## Meet the agents
 
-These are specialist instruction files, not 14 separately hosted models. The host controls model choice, tool access, and concurrency. Only relevant specialists are needed for a task.
+These are specialist instruction files, not separately hosted models. The host controls model choice, tool access, and concurrency. Only relevant specialists are needed for a task.
 
 | Agent | Role | Command intent |
 | --- | --- | --- |
@@ -116,6 +128,7 @@ These are specialist instruction files, not 14 separately hosted models. The hos
 | [`aso-localization`](agents/aso-localization.md) | Locale and language strategist | `aso localization` |
 | [`aso-monetization`](agents/aso-monetization.md) | Paywall feedback reviewer | `aso monetization` |
 | [`aso-policy`](agents/aso-policy.md) | Source-backed store policy reviewer | `aso policy` |
+| [`aso-offline-audit`](agents/aso-offline-audit.md) | Local-evidence-only audit coordinator | `aso offline-audit` |
 | [`aso-experiments`](agents/aso-experiments.md) | Experiment planner | `aso experiments` |
 | [`aso-reporting`](agents/aso-reporting.md) | Metadata reports and revision comparisons | `aso report`, `aso compare` |
 
@@ -123,7 +136,7 @@ The 17 specialist skills add release-note, FLOW, and offline-audit workflows alo
 
 ## Commands
 
-These are agent request intents. In the Claude plugin, append the intent after `/app-store-aso:aso`; in a manual Claude install, use `/aso`; in Codex invoke `$claude-aso` and ask in plain language. Terminal helpers appear in the next section.
+These are agent request intents. In the Claude plugin, append the intent after `/store-sift:aso`; in a manual Claude install, use `/aso`; in Codex invoke `$storesift` and ask in plain language. Terminal helpers appear in the next section.
 
 | Intent and input | Output |
 | --- | --- |
@@ -214,20 +227,20 @@ flowchart LR
 
 **Does it connect to my store account?** No. Authenticated Play Console and App Store Connect connectors are future extension ideas. Public Apple lookup is included. No automatic listing publication, review posting, or experiment creation is included.
 
-**Does it collect data?** Local validation and reporting helpers make no network requests. The Apple helpers send supplied IDs or search terms to Apple. The host agent may send your input to its configured model provider. Redact private data before sharing reports.
+**Does it collect or send data?** The Claude directory plugin bundle has no telemetry, hosted service, connector, or automatic background requests. Its Markdown skills and Python helpers run only when a user asks for a workflow. Local validation, reporting, review summaries, and CSV analysis run on your machine. When you request a live Apple lookup, the bundled helper sends the supplied app ID or search terms and storefront to Apple's public iTunes API (`itunes.apple.com`). The full repository also has a separate, credentialed Google Play vitals CLI; it is not included in the directory bundle. That CLI uses local Google Application Default Credentials to request metrics from `playdeveloperreporting.googleapis.com` and Google's configured OAuth/STS endpoint. Claude may process files, prompts, and fetched content through the model provider configured in your Claude account. See the [plugin privacy notice](plugins/store-sift/PRIVACY.md) and [full toolkit privacy overview](docs/PRIVACY.md).
 
 **Can all agents run at once?** Only if the host supports it, permits it, and has capacity. The pack supports sequential fallback and makes no fixed parallelism or runtime promises.
 
-**What has been tested?** There are 31 automated tests for helpers, invalid inputs, routing, installer behavior, and metadata boundaries. CI covers Windows/Linux with Python 3.10/3.13. Plugin validation also runs locally; real model output quality remains a separate review task.
+**What has been tested?** There are 31 automated tests for helpers, invalid inputs, routing, installer behavior, and metadata boundaries. CI covers Windows/Linux with Python 3.10/3.13, and pull requests lint changed listing JSON files. Plugin validation also runs locally; real model output quality remains a separate review task.
 
 ## Contribute
 
 Help with real-world runtime testing, source-backed policy updates, useful audit examples, localization, or future read-only store connectors.
 
-Start with the [welcome discussion](https://github.com/BipinBudhathoki01/claude-aso/discussions/1), [first PR guide](https://github.com/BipinBudhathoki01/claude-aso/discussions/2), and [community roadmap](https://github.com/BipinBudhathoki01/claude-aso/discussions/3). Pick a [good first issue](https://github.com/BipinBudhathoki01/claude-aso/labels/good%20first%20issue) or [help wanted task](https://github.com/BipinBudhathoki01/claude-aso/labels/help%20wanted).
+Start with the [welcome discussion](https://github.com/BipinBudhathoki01/storesift/discussions/1), [first PR guide](https://github.com/BipinBudhathoki01/storesift/discussions/2), and [community roadmap](https://github.com/BipinBudhathoki01/storesift/discussions/3). Pick a [good first issue](https://github.com/BipinBudhathoki01/storesift/labels/good%20first%20issue) or [help wanted task](https://github.com/BipinBudhathoki01/storesift/labels/help%20wanted).
 
-- [Report a bug or suggest a feature](https://github.com/BipinBudhathoki01/claude-aso/issues)
-- [Discuss workflows](https://github.com/BipinBudhathoki01/claude-aso/discussions)
+- [Report a bug or suggest a feature](https://github.com/BipinBudhathoki01/storesift/issues)
+- [Discuss workflows](https://github.com/BipinBudhathoki01/storesift/discussions)
 - Read [contribution guidance](CONTRIBUTING.md), [community conduct](CODE_OF_CONDUCT.md), and [security reporting](SECURITY.md).
 
 ```sh
@@ -236,6 +249,6 @@ python -m unittest discover -s tests -v
 
 MIT licensed. Independent project maintained by [Bipin Budhathoki](https://github.com/BipinBudhathoki01) and contributors; not affiliated with Anthropic, OpenAI, Google, or Apple.
 
-For community support use the [issue templates](https://github.com/BipinBudhathoki01/claude-aso/issues/new/choose). Fork the repository to contribute; see [CONTRIBUTING.md](CONTRIBUTING.md).
+For community support use the [issue templates](https://github.com/BipinBudhathoki01/storesift/issues/new/choose). Fork the repository to contribute; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Upgrading from an earlier release? Back up customized skills and remove the earlier plugin/skill entry before installing Claude ASO, so both command sets are not loaded together. Historical tags retain their original contents.
+Upgrading from an earlier release? Back up customized skills and remove the earlier plugin or skill entry before installing StoreSift, so both command sets are not loaded together. Historical tags retain their original contents.

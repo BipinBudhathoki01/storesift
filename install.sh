@@ -4,7 +4,7 @@ runtime="${1:-claude}"
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 case "$runtime" in
   claude) default_root="${HOME}/.claude/skills"; name="aso" ;;
-  codex) default_root="${CODEX_HOME:-${HOME}/.codex}/skills"; name="claude-aso" ;;
+  codex) default_root="${CODEX_HOME:-${HOME}/.codex}/skills"; name="storesift" ;;
   *) echo "Usage: bash install.sh [claude|codex] [destination-skills-directory]" >&2; exit 2 ;;
 esac
 destination_root="${2:-$default_root}"
