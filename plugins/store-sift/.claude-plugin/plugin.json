@@ -1,7 +1,7 @@
 {
   "name": "store-sift",
   "displayName": "StoreSift ASO",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Review supplied Google Play and Apple App Store listing evidence, reviews, keywords, Android vitals, competitor research, and experiments using bundled guidance.",
   "author": {
     "name": "Bipin Budhathoki",

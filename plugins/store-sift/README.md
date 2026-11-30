@@ -9,7 +9,7 @@ Skills load in Claude chat, Cowork, and Claude Code. Specialist agents provide f
 ## Try these prompts
 
 - Audit `examples/listing.json` and report listing limits, keyword issues, and evidence gaps.
-- Review `examples/reviews.csv`, summarize themes, and draft replies without inventing causes.
+- Review `examples/reviews.md`, summarize themes, and draft replies without inventing causes.
 - Run a local-only audit of `examples/listing.json`; do not browse or call store APIs.
 
 ## Data and network use
